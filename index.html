@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для моей любимой 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@300;400;600&display=swap');
+
+        :root {
+            --main-bg: #fff0f3;
+            --accent-gold: #d4af37;
+            --deep-pink: #e0527c;
+            --soft-pink: #ffdde1;
+            --text-dark: #2c3e50;
+            --shadow-card: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body, html {
+            width: 100%;
+            min-height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--main-bg);
+            /* Убираем горизонтальный скролл на мобилках */
+            overflow-x: hidden; 
+        }
+
+        /* Анимированный фон */
+        .fireplace-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1521715016591-1b6a3821034c?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            filter: blur(3px) brightness(0.8);
+            z-index: -2;
+            animation: backgroundZoom 20s infinite alternate;
+        }
+
+        @keyframes backgroundZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(255,221,225,0.7) 0%, rgba(255,175,189,0.5) 100%);
+            z-index: -1;
+        }
+
+        /* Центрирование контента */
+        .main-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .love-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 30px;
+            padding: 50px 30px;
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+            animation: cardAppear 1.2s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            color: var(--deep-pink);
+            font-size: clamp(2.5rem, 8vw, 4rem); /* Адаптивный размер шрифта */
+            margin-bottom: 20px;
+        }
+
+        .greeting-text {
+            color: var(--text-dark);
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* --- Скрытый блок сюрприза --- */
+        #surprise-section {
+            opacity: 0;
+            filter: blur(15px);
+            transform: scale(0.9);
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #surprise-section.reveal {
+            opacity: 1;
+            filter: blur(0);
+            transform: scale(1);
+            max-height: 400px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+
+        .surprise-container {
+            background: linear-gradient(135deg, #ffffff 0%, var(--soft-pink) 100%);
+            border-radius: 20px;
+            border: 2px solid var(--accent-gold);
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .surprise-title {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .time-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            color: var(--deep-pink);
+            font-weight: 600;
+        }
+
+        .time-icon {
+            font-size: 1.5em;
+            animation: swing 1s infinite alternate ease-in-out;
+        }
+
+        @keyframes swing {
+            from { transform: rotate(-10deg); }
+            to { transform: rotate(10deg); }
+        }
+
+        /* Кнопка */
+        .btn-interact {
+            background: linear-gradient(135deg, var(--deep-pink) 0%, #ff758c 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(224, 82, 124, 0.3);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn-interact:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(224, 82, 124, 0.5);
+        }
+
+        .btn-interact.hidden {
+            display: none;
+        }
+
+        /* Падающие элементы */
+        #heart-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- МОБИЛЬНЫЕ ПРАВИЛА --- */
+        @media (max-width: 480px) {
+            .love-card {
+                padding: 40px 20px;
+                border-radius: 20px;
+            }
+            .main-wrapper {
+                padding: 10px;
+            }
+            .time-box {
+                flex-direction: column; /* На очень узких экранах время в столбик */
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fireplace-bg"></div>
+    <div class="overlay"></div>
+    <div id="heart-container"></div>
+
+    <div class="main-wrapper">
+        <div class="love-card">
+            <h1>8 наурызыңмен жан!</h1>
+            
+            <p class="greeting-text">
+                Мен сені қатты сүйемін және қадірлеймін , тек сені сүйемін басқа ешкім керек емес. Келе жатқан мейрамынмен құттықтаймын тек жақсылық тілеймін , аңсаған арманыңа қалаған мақсатына жет журека! Я тебя люблю ❤️
+            </p>
+
+            <div id="surprise-section">
+                <div class="surprise-container">
+                    <span class="surprise-title">Саған кішігірім сыйлығым бар , соны өзіңе табыстағым келеді</span>
+                    осы уақытта кездесеміз
+                    <div class="time-box">
+                        <span class="time-icon">🎁</span>
+                        <span class="time-value">8 наурыз , уақыты 14:00</span>
+                        <span class="time-icon">🎁</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-interact" id="mainBtn" onclick="revealSurprise()">Осы жерге бас жан)))</button>
+        </div>
+    </div>
+
+    <script>
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            const symbols = ['❤️', '💖', '🌸', '✨'];
+            heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 95 + 'vw';
+            heart.style.position = 'fixed';
+            heart.style.top = '-5%';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.fontSize = Math.random() * 0.8 + 0.8 + 'rem';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 400);
+
+        function revealSurprise() {
+            const section = document.getElementById('surprise-section');
+            section.classList.add('reveal');
+
+            const btn = document.getElementById('mainBtn');
+            btn.style.opacity = '0';
+            setTimeout(() => btn.classList.add('hidden'), 500);
+
+            // Праздничный "взрыв" сердечек
+            for(let i=0; i<40; i++) {
+                setTimeout(createHeart, i * 40);
+            }
+        }
+    </script>
+</body>
+</html>
